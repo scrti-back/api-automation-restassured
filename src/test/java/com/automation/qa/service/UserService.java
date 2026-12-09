@@ -30,7 +30,7 @@ public class UserService {
         return given()
                 .baseUri(BASE_URL)
                 .contentType(ContentType.JSON)
-                .body(newUser) // Jackson serializa (convierte) el objeto Java a JSON aquí
+                .body(newUser) 
                 .when()
                 .post("/users");
     }
@@ -45,19 +45,3 @@ public class UserService {
 
 }
 
-/*
-Response response = given()
-        .when()
-        .get("/api/usuarios/1");
-
-// 1. STATUS
-int status = response.getStatusCode();
-
-// 2. HEADERS (Aquí están todos los encabezados)
-String contentType = response.getHeader("Content-Type"); // Un header específico
-Headers todosLosHeaders = response.getHeaders();         // Todos los headers
-
-// 3. BODY (Aquí está el cuerpo completo)
-String bodyComoTexto = response.getBody().asString();    // JSON crudo en String
-Usuario usuarioObjeto = response.getBody().as(Usuario.class); // Mapeado a clase Java
-* */
