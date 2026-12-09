@@ -27,10 +27,8 @@ public class UserApiTest {
     void testGetAllUsers() {
         Response response = userService.getAllUsers();
 
-        // 1. Validar código de estado HTTP
         assertEquals(200, response.getStatusCode());
 
-        // 2. Deserializar arreglo JSON a objeto Java List<User> (convertir de JSON a List<User>) usando Jackson por debajo.
         List<User> users = response.jsonPath().getList("", User.class);
 
         assertFalse(users.isEmpty(), "La lista de usuarios no debe estar vacía");
@@ -45,7 +43,6 @@ public class UserApiTest {
 
         assertEquals(200, response.getStatusCode());
 
-        // Deserializar respuesta JSON a objeto Java User
         User user = response.as(User.class);
 
         assertEquals(1, user.getId());
@@ -63,7 +60,6 @@ public class UserApiTest {
 
         assertEquals(201, response.getStatusCode());
 
-        // Deserializar respuesta JSON a objeto Java User
         User createdUser = response.as(User.class);
         assertNotNull(createdUser.getId());
         assertEquals("Jose Alcantara", createdUser.getName());
