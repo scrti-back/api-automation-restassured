@@ -15,7 +15,7 @@
     </properties>
 
     <dependencies>
-        <!-- 1. JUnit 5 (Framework de ejecución y Assertions) -->
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -23,7 +23,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- 2. RestAssured (Cliente HTTP para automatizar APIs) -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
@@ -31,7 +30,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- 3. Jackson Databind (Para serializar/deserializar JSON automáticamente) -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -41,7 +39,6 @@
 
     <build>
         <plugins>
-            <!-- Plugin necesario para ejecutar 'mvn test' desde consola o CI/CD -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
