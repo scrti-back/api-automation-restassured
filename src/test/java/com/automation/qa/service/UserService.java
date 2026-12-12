@@ -1,63 +1,53 @@
 package com.automation.qa.service;
 
+import com.automation.qa.base.BaseApi;
 import com.automation.qa.models.User;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 import static io.restassured.RestAssured.given;
 
-public class UserService {
+public class UserService extends BaseApi {
 
-    private static final String BASE_URL = "https://jsonplaceholder.typicode.com";
+    private static final String USERS_ENDPOINT = "/users";
+    private static final String USER_BY_ID_ENDPOINT = "/users/{id}";
 
     public Response getAllUsers() {
         return given()
-                .baseUri(BASE_URL)
-                .contentType(ContentType.JSON)
+                .spec(getRequestSpec())
                 .when()
-                .get("/users");
+                .get(USERS_ENDPOINT);
     }
 
     public Response getUserById(int id) {
         return given()
-                .baseUri(BASE_URL)
+                .spec(getRequestSpec())
                 .pathParam("id", id)
                 .when()
-                .get("/users/{id}");
+                .get(USER_BY_ID_ENDPOINT);
     }
 
     public Response createUser(User newUser) {
         return given()
-                .baseUri(BASE_URL)
-                .contentType(ContentType.JSON)
-                .body(newUser) // Jackson serializa (convierte) el objeto Java a JSON aquí
+                .spec(getRequestSpec())
+                .body(newUser)
                 .when()
-                .post("/users");
+                .post(USERS_ENDPOINT);
+    }
+
+    public Response updateUser(int id, User updatedUser) {
+        return given()
+                .spec(getRequestSpec())
+                .pathParam("id", id)
+                .body(updatedUser)
+                .when()
+                .put(USER_BY_ID_ENDPOINT);
     }
 
     public Response deleteUser(int id) {
         return given()
-                .baseUri(BASE_URL)
+                .spec(getRequestSpec())
                 .pathParam("id", id)
                 .when()
-                .delete("/users/{id}");
+                .delete(USER_BY_ID_ENDPOINT);
     }
-
 }
-
-/*
-Response response = given()
-        .when()
-        .get("/api/usuarios/1");
-
-// 1. STATUS
-int status = response.getStatusCode();
-
-// 2. HEADERS (Aquí están todos los encabezados)
-String contentType = response.getHeader("Content-Type"); // Un header específico
-Headers todosLosHeaders = response.getHeaders();         // Todos los headers
-
-// 3. BODY (Aquí está el cuerpo completo)
-String bodyComoTexto = response.getBody().asString();    // JSON crudo en String
-Usuario usuarioObjeto = response.getBody().as(Usuario.class); // Mapeado a clase Java
-* */
